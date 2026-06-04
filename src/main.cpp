@@ -233,7 +233,8 @@ void displayInfo(bool night)
   display.setFont(&FreeSans9pt7b);
   display.setCursor(125, 25);
   String tmpDate = tl.getFullDateStringAddDelta(true, 0);
-  tmpDate = tmpDate.substring(4, 16);
+  tmpDate.remove(0,4);
+  tmpDate.remove(tmpDate.length() - 3);
   display.print(tmpDate);
 
   String tmpWh = values[2];
@@ -260,13 +261,19 @@ void displayInfo(bool night)
     display.setCursor(10, 60);
     display.print(values[0] + " W");
 
+    display.drawRoundRect(145, 29, 100, 45, 8, GxEPD_BLACK);
+  
+    display.setFont(&FreeSans9pt7b);
+    display.setCursor(150, 46);
+    display.print("Total :");
+
     display.setFont(&FreeSans12pt7b);
-    display.setCursor(145, 60);
-    display.print("/" + tmpWh + " Wh");
+    display.setCursor(150, 65);
+    display.print(tmpWh + " Wh");
 
     display.setFont(&FreeSans12pt7b);
     display.setCursor(10, 85);
-    display.print("Maison :");
+    display.print("Enedis :");
 
     display.setFont(&FreeSansBold18pt7b);
     display.setCursor(10, 115);
